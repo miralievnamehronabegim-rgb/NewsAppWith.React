@@ -24,6 +24,7 @@ function App() {
       setArticles(data.articles ?? []);
     } catch (error) {
       console.error(error.message);
+      alert(error.message);
     }
   }, []);
 
