@@ -5,8 +5,6 @@ import Header from './components/Header';
 import NewsForm from './components/NewsForm';
 import NewsCard from './components/NewsCard';
 
-const API_KEY = '5ffba39c380a4abaaa585234bd7a9eb6';
-
 function App() {
   const [category, setCategory] = useState('general');
   const [search, setSearch] = useState('');
@@ -24,23 +22,18 @@ function App() {
       setArticles(data.articles ?? []);
     } catch (error) {
       console.error(error.message);
-      alert(error.message);
     }
   }, []);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    sendRequest(
-      `https://newsapi.org/v2/top-headlines?country=us&category=${category}&apiKey=${API_KEY}`,
-    );
+    sendRequest(`/.netlify/functions/news?category=${category}`);
   }, [category, sendRequest]);
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    sendRequest(
-      `https://newsapi.org/v2/everything?q=${search}&apiKey=${API_KEY}`,
-    );
+    sendRequest(`/.netlify/functions/news?q=${encodeURIComponent(search)}`);
 
     setSearch('');
   }
